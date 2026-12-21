@@ -42,10 +42,15 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4f1ea'/%3E%3Crect x='4.5' y='4.5' width='55' height='55' fill='none' stroke='%231b1a17' stroke-width='1'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%231c4a3e' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/libre-caslon-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/libre-caslon-text-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fragment-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family: 'Fragment Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/fragment-mono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Libre Caslon Text'; font-style: italic; font-weight: 400; font-display: swap; src: url(/fonts/libre-caslon-text-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Libre Caslon Text'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/libre-caslon-text-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Libre Franklin'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/fonts/libre-franklin-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     /* ── Tokens ─────────────────────────────────────────── */
     :root {
       --paper: #f4f1ea;
@@ -164,32 +169,6 @@
     .engine .desc { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
     .engine .open { margin-top: auto; padding-top: 16px; font-size: 13px; font-weight: 500; color: var(--green); }
 
-    /* ── Research table ─────────────────────────────────── */
-    .research .split.head { margin-bottom: 40px; }
-    .research .note { margin-top: 14px; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 560px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; }
-    thead th { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .06em; color: var(--muted); text-align: left; padding: 0 12px 12px; border-bottom: 1px solid var(--rule); }
-    thead th:first-child { padding-left: 0; }
-    thead th:last-child { padding-right: 0; }
-    thead th.num, td.num { text-align: right; }
-    thead th.r-files, td.r-files { text-align: right; }
-    tbody td { padding: 18px 12px; border-bottom: 1px solid var(--hair); vertical-align: top; }
-    tbody td:first-child { padding-left: 0; }
-    tbody td:last-child { padding-right: 0; }
-    tbody tr { transition: background .2s; }
-    tbody tr:hover { background: rgba(27, 26, 23, .03); }
-    .r-ticker { font-size: 12.5px; }
-    .r-name { font-family: var(--serif); font-size: 18px; line-height: 1.2; }
-    .r-sector { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .r-thesis { margin-top: 12px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); max-width: 460px; }
-    .r-rating { font-weight: 600; }
-    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .strong { font-weight: 600; }
-    .up { color: var(--green); }
-    .down { color: var(--red); }
-    .r-files { font-size: 13px; white-space: nowrap; }
-    .r-files .dot { margin: 0 8px; color: var(--muted); }
-
     /* ── Credentials ────────────────────────────────────── */
     .cred-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(32px, 4vw, 64px); }
     .cred-grid h2 { font-size: 22px; margin-bottom: 20px; }
@@ -198,6 +177,7 @@
     .list > div { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
     .list .key { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding-top: 3px; }
     .list .title { font-size: 15px; font-weight: 500; }
+    .list .issuer a { text-decoration: underline; text-underline-offset: 3px; }
     .list .issuer { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
     .list.skills > div { padding: 14px 0; font-size: 14px; line-height: 1.6; }
     .list.skills .key { font-size: 11px; letter-spacing: .04em; padding-top: 4px; }
@@ -217,7 +197,7 @@
     @media (max-width: 900px) {
       .hero .container { grid-template-columns: 1fr; align-items: start; }
       .split, .role { grid-template-columns: 1fr; gap: 20px; }
-      .experience .split.head, .research .split.head { margin-bottom: 32px; }
+      .experience .split.head { margin-bottom: 32px; }
       .role { padding: 28px 0; }
       .role-about { max-width: none; }
     }
@@ -245,7 +225,7 @@
       :root { --paper: #fff; --gutter: 0px; }
       body { font-size: 10pt; background: #fff; }
       .page { min-height: 0; }
-      .site-header, .skip, .hero .actions, .btn-solid, .lib-files, .lib-head span:last-child, .r-files, .engine .open { display: none !important; }
+      .site-header, .skip, .hero .actions, .btn-solid, .lib-files, .lib-head span:last-child, .engine .open { display: none !important; }
       .hero { padding: 0 0 20pt; }
       .hero .eyebrow { margin-bottom: 10pt; }
       .hero h1 { font-size: 34pt; }
@@ -254,30 +234,29 @@
       .section .container { padding-top: 14pt; }
       .lead { font-size: 12pt; }
       .section-title { font-size: 18pt; }
-      .experience .split.head, .research .split.head { margin-bottom: 14pt; }
+      .experience .split.head { margin-bottom: 14pt; }
       .role { padding: 14pt 0; }
       .bullets li { font-size: 10pt; padding: 6pt 0; }
       .library, .engines { margin-top: 22pt; }
       .scroll-x { overflow: visible; }
-      .lib, table { min-width: 0; }
+      .lib { min-width: 0; }
       .lib-head, .lib-row { grid-template-columns: 70px minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px; }
       .lib-row { padding: 6pt 0; font-size: 9.5pt; }
       .lib-name { font-size: 11pt; }
       .lib-sector, .lib-scope { font-size: 9pt; }
-      .lib-row:hover, tbody tr:hover { background: none; }
+      .lib-row:hover { background: none; }
       .engine-grid { grid-template-columns: repeat(3, 1fr); }
       .engine { min-height: 0; padding: 12pt; gap: 6pt; }
       .engine .name { font-size: 13pt; }
       .engine .desc { font-size: 9pt; }
       .engine::after { content: attr(href); font-family: var(--mono); font-size: 8pt; color: var(--muted); }
-      tbody td { padding: 8pt 8pt; }
       .r-thesis { font-size: 9pt; }
       .contact { padding-bottom: 0; }
       .contact h2 { font-size: 18pt; }
       .contact .actions { flex-direction: column; gap: 4pt; margin-top: 12pt; }
       .contact .btn { border: 0; padding: 0; }
       .contact .btn[href^="http"]::after { content: " · " attr(href); font-family: var(--mono); font-size: 8.5pt; color: var(--muted); }
-      .lib-row, tbody tr, .role, .bullets li, .engine, .list > div { break-inside: avoid; }
+      .lib-row, .role, .bullets li, .engine, .list > div { break-inside: avoid; }
       .market-head, .sub-head, h2, h3 { break-after: avoid; }
     }
   </style>
@@ -383,7 +362,7 @@
         <div>
           <h2 class="section-title">Valuation modeling - EGX, Tadawul, NASDAQ &amp; UK</h2>
           <ul class="bullets topped" style="margin-top:32px">
-            <li><span class="mono idx">01</span><span>Modeled 26 companies on 3-statement models, valued mainly on DCF with trading comps where peers allowed - 19 on EGX across 15 sectors (Abu Qir, MOPCO), 4 on Tadawul (Jarir), 2 on NASDAQ (Apple, Netflix), and 1 private UK company (Iceland Foods).</span></li>
+            <li><span class="mono idx">01</span><span>Modeled 26 companies on 3-statement models, valued mainly on DCF with trading comps where peers allowed - 19 on EGX across 11 sectors (Abu Qir, MOPCO), 4 on Tadawul (Jarir), 2 on NASDAQ (Apple, Netflix), and 1 private UK company (Iceland Foods).</span></li>
             <li><span class="mono idx">02</span><span>Matched method to business model - NAV/RNAV for real estate, residual income and DDM for banks and fintech, and normalized EBITDA for a private company.</span></li>
             <li><span class="mono idx">03</span><span>Stress-tested each model for mathematical accuracy and logic consistency, resolving tax sign errors, beta relevering faults, and double-counted debt, tracing every assumption to filed financials.</span></li>
           </ul>
@@ -400,7 +379,7 @@
             <div class="lib-head"><span>Ticker</span><span>Company</span><span>Sector</span><span>Scope</span><span>Files</span></div>
 
             <div class="market">
-              <div class="market-head mono"><span>EGX - Cairo</span><span class="muted">19 companies · 15 sectors</span></div>
+              <div class="market-head mono"><span>EGX - Cairo</span><span class="muted">19 companies · 11 sectors</span></div>
               <div class="lib-row">
                 <span class="mono lib-ticker">MFPC.CA</span>
                 <span class="lib-name">Misr Fertilizers</span>
@@ -638,7 +617,7 @@
           <div class="list">
             <div><span class="key">In progress</span><div><div class="title">CFA Level I Candidate</div><div class="issuer">CFA Institute</div></div></div>
             <div><span class="key">2026</span><div><div class="title">Financial &amp; Valuation Modeling Certification (FMVC)</div><div class="issuer">Wall Street Prep</div></div></div>
-            <div><span class="key">2025</span><div><div class="title">Financial Modeling &amp; Valuation Analyst (FMVA)</div><div class="issuer">Corporate Finance Institute · <a href="http://credentials.corporatefinanceinstitute.com/96cc4829-968e-462b-b284-2556c7262a40" target="_blank" rel="noopener">View credential ↗</a></div></div></div>
+            <div><span class="key">2025</span><div><div class="title">Financial Modeling &amp; Valuation Analyst (FMVA)</div><div class="issuer">Corporate Finance Institute · <a href="https://credentials.corporatefinanceinstitute.com/96cc4829-968e-462b-b284-2556c7262a40" target="_blank" rel="noopener">View credential ↗</a></div></div></div>
           </div>
         </div>
         <div>
